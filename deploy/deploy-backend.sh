@@ -1,4 +1,12 @@
 #!/usr/bin/env bash
+# RETIRED 2026-12-07 (DECISIONS.md D-048): the production platform was taken
+# down. Cloud Run, Artifact Registry, the source bucket and every Secret
+# Manager secret were deleted and billing was unlinked; the two Hosting sites
+# only redirect (302) to the successor chat. Running this script would fail or,
+# for the frontend, undo that redirect. Kept for history only.
+echo "deploy/$(basename "$0") is retired (DECISIONS.md D-048) -- nothing to deploy." >&2
+exit 1
+
 # Deploys the backend to Cloud Run from source (Cloud Build builds the
 # repo-root Dockerfile remotely -- no local docker build/push needed). Run
 # from the repo root. Source is the repo root, not ./app, so the build can

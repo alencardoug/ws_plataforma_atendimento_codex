@@ -28,6 +28,21 @@ The architecture should not preclude a later GCP VM/container deployment, but no
 
 ## Production deployment (Cloud Run + Firebase Hosting + Neon)
 
+> **RETIRED 2026-12-07 (`DECISIONS.md` D-048).** The production platform is
+> off the air. `https://plataforma-atendimento-prod.web.app/` and
+> `https://customer-care-prod.web.app/` now answer `302` on every path to the
+> successor chat, `https://dfptbjfoo9gkv.cloudfront.net/` (the `mvp_pa3`
+> assistant, on AWS). In GCP project `customer-care-prod`: a project-delete
+> *lien* was created (origin `owner-redirecionamento`); Cloud Run service
+> `customer-care-backend`, Artifact Registry repo `cloud-run-source-deploy`,
+> bucket `run-sources-customer-care-prod-us-east1` and the four Secret Manager
+> secrets were deleted; billing was unlinked (Hosting stays on the free plan).
+> **Never delete the project or the two Hosting sites** — the `*.web.app`
+> address is published and cannot be recreated elsewhere. `firebase.json` now
+> holds only the redirect config; `deploy/*.sh` exit immediately. The Neon
+> database and Langfuse Cloud project are deleted by the Owner from their own
+> consoles (see D-048). Everything below is historical.
+
 Decided 2026-08-17 (see `DECISIONS.md` D-029). **Data remains synthetic/demo
 only** — this is infrastructure only, not a change to Constitution Article VI
 ("V1 uses synthetic/demo data only"). Deploying real patient/customer data

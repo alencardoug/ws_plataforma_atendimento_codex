@@ -1,9 +1,16 @@
 # Project State
 
-Last updated: 2026-08-21
+Last updated: 2026-12-07
 
 ## Lifecycle and authority
 
+- **Production RETIRED 2026-12-07 (D-048).** The platform is off the air;
+  both Hosting sites redirect (`302`) to the successor chat
+  `https://dfptbjfoo9gkv.cloudfront.net/` (`mvp_pa3`). GCP project
+  `customer-care-prod` keeps only Firebase Hosting (free plan, billing
+  unlinked, project-delete lien); Cloud Run, Artifact Registry, the source
+  bucket and all secrets were deleted. The repo remains a local/portfolio
+  baseline; `deploy/*.sh` are retired. See `DEPLOYMENT.md`.
 - V1 (`specs/001-v1-assisted-customer-service`) is the completed executable
   baseline. Its original acceptance gates completed on 2026-08-10.
 - V2 (`specs/002-v2-commercial-product-experience`) is DONE (2026-08-17).
