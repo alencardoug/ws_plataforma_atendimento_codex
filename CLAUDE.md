@@ -204,6 +204,11 @@ Read and obey `AGENTS.md` first.
 - **D-047 correction (2026-11-27), deployed to prod 2026-11-27 (rev `-00013-sl6`):**
   booking flow only opens on a booking signal (score ≥ 0.55 or keyword);
   new `QA-095` answers "o que consigo fazer neste chat?". Re-ingested in prod. See `DECISIONS.md` D-047.
+- **D-048 (2026-12-07): production RETIRED.** Both Hosting sites redirect
+  (302) to the successor chat `https://dfptbjfoo9gkv.cloudfront.net/`. GCP
+  `customer-care-prod` keeps Hosting only (billing unlinked, delete-lien).
+  `deploy/*.sh` are retired; never deploy again with the old config, and
+  never delete the project or its two Hosting sites. See `DECISIONS.md` D-048.
 
 Read in this order:
 

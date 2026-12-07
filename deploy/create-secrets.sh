@@ -1,4 +1,12 @@
 #!/usr/bin/env bash
+# RETIRED 2026-12-07 (DECISIONS.md D-048): the production platform was taken
+# down. Cloud Run, Artifact Registry, the source bucket and every Secret
+# Manager secret were deleted and billing was unlinked; the two Hosting sites
+# only redirect (302) to the successor chat. Running this script would fail or,
+# for the frontend, undo that redirect. Kept for history only.
+echo "deploy/$(basename "$0") is retired (DECISIONS.md D-048) -- nothing to deploy." >&2
+exit 1
+
 # One-time setup: creates the four production secrets in Secret Manager and
 # grants the Cloud Run default compute service account read access to them.
 # Run this once per project, before the first deploy-backend.sh run.
